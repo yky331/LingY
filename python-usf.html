@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Python na prática · Linguagem de Programação (USF)</title>
+<meta name="claude:search" content="Guia de estudo interativo de Python em português, baseado na apostila Linguagem de Programação da USF. Quatro unidades (entrada e saída, repetição e arrays, modularização, arquivos) com explicações, exemplos, simuladores e exercícios de múltipla escolha. Tema vermelho.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--red:#c8102e;--red2:#8f0a20;--bg:#fff6f6;--card:#fff;--ink:#2a1215;--mut:#6b4a4f;--line:#f0cfd3;--soft:#fde8ea;--code:#2a0f13;--codeink:#ffe9ec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff4d63;--red2:#b3122c;--bg:#1a0d0f;--card:#261417;--ink:#f6e7e8;--mut:#c9a3a8;--line:#4a2a2e;--soft:#3a1a1f;--code:#120708;--codeink:#ffe9ec}}
+:root[data-theme="dark"]{--red:#ff4d63;--red2:#b3122c;--bg:#1a0d0f;--card:#261417;--ink:#f6e7e8;--mut:#c9a3a8;--line:#4a2a2e;--soft:#3a1a1f;--code:#120708;--codeink:#ffe9ec}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(135deg,var(--red2),var(--red));color:#fff;padding:22px 16px 0;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;box-shadow:0 2px 10px #0004}
+.wrap{max-width:900px;margin:0 auto}
+h1{margin:0;font-size:1.5rem}h1 small{display:block;font-size:.8rem;font-weight:400;opacity:.85}
+.score{float:right;background:#0003;border-radius:20px;padding:2px 12px;font-size:.85rem;margin-top:-34px}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:12px}
+nav button{flex:1;min-width:120px;border:0;background:#fff2;color:#fff;padding:9px 10px;border-radius:10px 10px 0 0;font:600 .85rem inherit;font-family:inherit;cursor:pointer}
+nav button.on{background:var(--bg);color:var(--red)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.chips button{border:1.5px solid var(--red);background:transparent;color:var(--red);border-radius:20px;padding:6px 14px;font:600 .85rem inherit;font-family:inherit;cursor:pointer}
+.chips button.on{background:var(--red);color:#fff}
+main{padding:0 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--red);border-radius:12px;padding:16px 18px;margin-bottom:18px}
+h2{color:var(--red);margin:.2em 0 .4em}h3{margin:0 0 .5em;color:var(--red);font-size:1.05rem}
+code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em}
+pre{margin:10px 0;padding:12px;border-radius:10px;overflow-x:auto;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+pre.code{background:var(--code);color:var(--codeink)}pre.out{background:var(--soft);color:var(--ink);border:1px dashed var(--red);white-space:pre-wrap}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:8px 0}label{font-size:.85rem;color:var(--mut);display:flex;flex-direction:column;gap:3px}
+input,select{padding:7px 9px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;max-width:150px}
+.b{background:var(--red);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:600 .9rem inherit;font-family:inherit;cursor:pointer}.b.g{background:var(--mut)}
+.bx{display:inline-flex;flex-direction:column;align-items:center;min-width:46px;padding:4px 8px;margin:3px;border:2px solid var(--line);border-radius:8px;background:var(--card);font-family:ui-monospace,monospace;font-size:.9rem}
+.bx i{font-size:.7rem;color:var(--mut);font-style:normal}.bx.on{background:var(--red);border-color:var(--red);color:#fff}.bx.on i{color:#fff}
+.tbl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}.tbl div{background:var(--soft);padding:5px 10px;border-radius:7px;font-family:ui-monospace,monospace;font-size:.85rem}.tbl b{color:var(--red)}
+.br{padding:8px 12px;border:2px solid var(--line);border-radius:9px;margin:6px 0;color:var(--mut)}.br.on{border-color:var(--red);background:var(--soft);color:var(--ink);font-weight:600}
+table.m{border-collapse:collapse}table.m td,table.m th{border:1px solid var(--line);padding:0}table.m th{padding:4px 10px;font-size:.8rem;color:var(--mut)}
+table.m button{width:100%;padding:8px 14px;border:0;background:transparent;color:var(--ink);font:inherit;cursor:pointer}table.m td.r button{background:var(--soft)}table.m td.s button{background:var(--red);color:#fff}
+.q{border-top:1px solid var(--line);padding:12px 0}.q p{margin:0 0 8px}
+.opt{display:block;width:100%;text-align:left;margin:5px 0;padding:9px 12px;border:1.5px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--red)}.opt.ok{border-color:#1a8f4c;background:#1a8f4c22}.opt.no{border-color:var(--red);background:#c8102e22}
+.fb{margin-top:6px;font-size:.9rem;color:var(--mut)}
+footer{text-align:center;color:var(--mut);font-size:.8rem;padding:10px 16px 30px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="score" id="sc"></span><h1>🐍 Python na prática<small>Linguagem de Programação · baseado na apostila de Felipe Cavalaro (USF, 2023)</small></h1><nav id="nav"></nav></div></header>
+<div class="wrap"><main><div class="chips" id="chips"></div><div id="view"></div></main></div>
+<footer>Material de estudo. Confira sempre a apostila original.</footer>
+<script>
+const $=(e,s)=>e.querySelector(s),$$=(e,s)=>[...e.querySelectorAll(s)];
+const fm=v=>typeof v==='boolean'?(v?'True':'False'):typeof v==='number'?String(+v.toFixed(6)):String(v);
+const ff=x=>Number.isInteger(x)?x.toFixed(1):String(+x.toFixed(6));
+const W={};
+W.io=el=>{el.innerHTML=`<div class=row><label>nota1<input type=number value=7 step=.5></label><label>nota2<input type=number value=9 step=.5></label></div><pre class=out></pre>`;const[a,b]=$$(el,'input'),o=$(el,'.out');const u=()=>{const x=+a.value,y=+b.value;o.textContent=`Digite a nota 1: ${x}\nDigite a nota 2: ${y}\nA media e ${ff((x+y)/2)}`};el.oninput=u;u()};
+W.types=el=>{el.innerHTML=`<div class=row><label>Valor (tente 20, 1.71, True, true, Maria)<input value=20 style="max-width:230px"></label></div><pre class=out></pre>`;const i=$(el,'input'),o=$(el,'.out');const u=()=>{const v=i.value,k=/^(True|False)$/.test(v)?'bool':/^-?\d+$/.test(v)?'int':/^-?\d*\.\d+$/.test(v)?'float':'str';let t=`type(valor) → <class '${k}'>\nstr(valor)  → '${v}'`;if(k=='int')t+=`\nfloat(valor) → ${(+v).toFixed(1)}`;if(k=='float')t+=`\nint(valor)  → ValueError (texto "${v}")`;if(k=='str'&&/^(true|false)$/i.test(v))t+=`\nAtenção: Python é case-sensitive, só True/False são booleanos`;o.textContent=t};i.oninput=u;u()};
+W.ops=el=>{el.innerHTML=`<div class=row><label>a<input type=number value=17></label><label>b<input type=number value=5></label></div><div class=tbl></div>`;const[A,B]=$$(el,'input'),t=$(el,'.tbl');const u=()=>{const a=+A.value,b=+B.value,z='ZeroDivisionError';const r=[['a + b',a+b],['a - b',a-b],['a * b',a*b],['a / b',b?(Number.isInteger(a/b)?ff(a/b):a/b):z],['a // b',b?Math.floor(a/b):z],['a % b',b?a-b*Math.floor(a/b):z],['a ** b',a**b],['a == b',a==b],['a != b',a!=b],['a < b',a<b],['a >= b',a>=b],['a > 0 and b > 0',a>0&&b>0],['a > 0 or b > 0',a>0||b>0],['not (a > b)',!(a>b)]];t.innerHTML=r.map(x=>`<div>${x[0]} → <b>${fm(x[1])}</b></div>`).join('')};el.oninput=u;u()};
+W.dec=el=>{el.innerHTML=`<div class=row><label>idade: <b></b><input type=range min=0 max=90 value=8 style="max-width:260px"></label></div><div class=br></div><div class=br></div><div class=br></div>`;const r=$(el,'input'),[b1,b2,b3]=$$(el,'.br');const u=()=>{const i=+r.value;$(el,'b').textContent=i;const c1=i<=2,c2=(i>2&&i<13)||i>60;const set=(d,h,s)=>{d.innerHTML=s;d.className='br'+(h?' on':'')};set(b1,c1,`if idade &lt;= 2 → ${c1?'✔ verdadeiro: “Não paga a entrada”':'✘ falso'}`);set(b2,!c1&&c2,`elif (idade &gt; 2 and idade &lt; 13) or idade &gt; 60 → ${c1?'não avaliado':c2?'✔ verdadeiro: “Paga meia entrada”':'✘ falso'}`);set(b3,!c1&&!c2,`else → ${!c1&&!c2?'executa: pergunta se é professor (S/N)':'não executado'}`)};r.oninput=u;u()};
+W.range=el=>{el.innerHTML=`<div class=row><label>início<input type=number value=1></label><label>parada (não entra)<input type=number value=10></label><label>passo<input type=number value=3></label></div><pre class=out></pre><div></div>`;const[A,B,C]=$$(el,'input'),o=$(el,'.out'),d=el.lastElementChild;const u=()=>{const a=+A.value,b=+B.value,s=+C.value;if(!s){o.textContent='ValueError: range() arg 3 must not be zero';d.innerHTML='';return}const l=[];for(let v=a;(s>0?v<b:v>b)&&l.length<40;v+=s)l.push(v);o.textContent=`for i in range(${a}, ${b}, ${s}):  →  ${l.length?l.length+' iteração(ões)':'nenhuma iteração'}`;d.innerHTML=l.map((v,k)=>`<span class="bx on"><i>volta ${k+1}</i>${v}</span>`).join('')};el.oninput=u;u()};
+W.list=el=>{el.innerHTML=`<p>idades = [51, 22, 36, 29, 12] — digite um fatiamento <code>idades[ início : fim ]</code> (vazio = até a ponta; negativos contam do fim)</p><div class=row><label>início<input value=1></label><label>fim<input value=-1></label></div><div class=v></div><pre class=out></pre>`;const L=[51,22,36,29,12],n=5,[A,B]=$$(el,'input'),v=$(el,'.v'),o=$(el,'.out');const P=s=>s.trim()===''||isNaN(parseInt(s))?undefined:parseInt(s),N=(x,d)=>x===undefined?d:x<0?Math.max(0,n+x):Math.min(n,x);const u=()=>{const a=P(A.value),b=P(B.value),s=N(a,0),e=N(b,n);v.innerHTML=L.map((x,k)=>`<span class="bx${k>=s&&k<e?' on':''}"><i>${k}</i>${x}<i>${k-n}</i></span>`).join('');o.textContent=`idades[${a??''}:${b??''}] = [${L.slice(a,b).join(', ')}]`};el.oninput=u;u()};
+W.mat=el=>{const M=[[7,8,6],[5,9,10],[8,7,9]];let I=1,J=2;const u=()=>{el.innerHTML=`<p>Clique numa célula: <code>notas[linha][coluna]</code> (alunos nas linhas, provas nas colunas)</p><table class=m><tr><th></th><th>col 0</th><th>col 1</th><th>col 2</th></tr>${M.map((r,i)=>`<tr><th>linha ${i}</th>${r.map((x,j)=>`<td class="${i==I&&j==J?'s':i==I?'r':''}"><button data-i=${i} data-j=${j}>${x}</button></td>`).join('')}</tr>`).join('')}</table><pre class=out>notas[${I}][${J}] = ${M[I][J]}\nmédia da linha ${I} = ${(M[I].reduce((a,b)=>a+b)/3).toFixed(2)}</pre>`};el.onclick=e=>{const b=e.target.closest('button');if(b){I=+b.dataset.i;J=+b.dataset.j;u()}};u()};
+W.proc=el=>{el.innerHTML=`<div class=row><label>tracos(num) com num =<input type=number value=12 min=0 max=60></label></div><pre class=out></pre>`;const i=$(el,'input'),o=$(el,'.out');const u=()=>{const n=Math.max(0,Math.min(60,+i.value|0));o.textContent=`${'-'.repeat(n)}\n(o procedimento só exibe; não devolve nada → sem return)`};i.oninput=u;u()};
+W.fn=el=>{el.innerHTML=`<div class=row><label>dobro(y) com y =<input type=number value=5></label><label><span><input type=checkbox checked style="max-width:none"> usar return</span></label></div><div class=row id=f></div><pre class=out></pre>`;const i=$(el,'input'),c=$$(el,'input')[1],f=$(el,'#f'),o=$(el,'.out');const u=()=>{const y=+i.value,r=c.checked;f.innerHTML=`<span class="bx on">chamada<br>dobro(${y})</span> → <span class=bx>corpo<br>resp = ${y} * 2</span> → <span class="bx ${r?'on':''}">${r?'return resp<br>'+y*2:'sem return<br>None'}</span>`;o.textContent=`resultado = dobro(${y})   → resultado vale ${r?y*2:'None'}\nprint(resp)               → NameError: resp é local, deixou de existir`};el.oninput=u;u()};
+W.rec=el=>{el.innerHTML=`<div class=row><label>fatorial(n), n =<input type=number min=0 max=6 value=3></label><button class=b>Próximo passo</button><button class="b g">Reiniciar</button></div><pre class=out></pre>`;const i=$(el,'input'),[nx,rs]=$$(el,'button'),o=$(el,'.out');let ev=[],k=1,n=3;const d=()=>{o.textContent=ev.slice(0,k).map(e=>{const p='    '.repeat(n-e[1]);return e[0]?`${p}◀ fatorial(${e[1]}) retorna ${e[2]}`:`${p}▶ fatorial(${e[1]}) chamado `+(e[1]?`→ espera ${e[1]} * fatorial(${e[1]-1})`:'→ caso base: retorna 1')}).join('\n')};const bd=()=>{n=Math.max(0,Math.min(6,+i.value|0));ev=[];for(let x=n;x>=0;x--)ev.push([0,x]);let f=1;for(let x=0;x<=n;x++){f=x?f*x:1;ev.push([1,x,f])}k=1;d()};nx.onclick=()=>{if(k<ev.length)k++;d()};rs.onclick=bd;i.onchange=bd;bd()};
+W.file=el=>{el.innerHTML=`<div class=row><label>modo<select><option>r<option selected>w<option>a</select></label><label>escrever<input value="Linha C"></label><label><span><input type=checkbox checked style="max-width:none"> arquivo já existe</span></label><button class=b>open + write</button></div><pre class=out></pre>`;const[s]=$$(el,'select'),[t,x]=$$(el,'input'),o=$(el,'.out');const u=()=>{const m=s.value,old='Linha A\nLinha B\n',has=x.checked,w=t.value+'\n';let r;if(m=='r')r=has?`UnsupportedOperation: not writable\nconteúdo continua:\n${old}`:'FileNotFoundError: o arquivo precisa existir no modo r';else r=`Antes:\n${has?old:'(arquivo não existia → será criado)\n'}\nDepois:\n${m=='w'?w:(has?old:'')+w}${m=='w'&&has?'\n(w apagou o conteúdo anterior)':''}`;o.textContent=r};$(el,'.b').onclick=u;el.onchange=u;u()};
+W.crud=el=>{const B=[['Dom Casmurro','Machado de Assis']];el.innerHTML=`<div class=row><label>título<input id=t value="O Alienista"></label><label>autor<input id=a value="Machado de Assis"></label><button class=b>1. Criar livro</button></div><div class=l></div><pre class=out></pre>`;const l=$(el,'.l'),o=$(el,'.out'),d=()=>{l.innerHTML=B.map((x,k)=>`<div class=br>${x[0]} — ${x[1]} <button class="b g" data-k=${k} style="float:right;padding:2px 10px">4. Excluir</button></div>`).join('')||'<p>Nenhum livro.</p>';o.textContent='livros.csv\n'+B.map(x=>x.join(',')).join('\n')};el.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k!==undefined)B.splice(+b.dataset.k,1);else{const t=$(el,'#t').value,a=$(el,'#a').value;if(t)B.push([t,a])}d()};d()};
+
+const U=[
+{n:'Unidade 1 · Conceitos iniciais',t:[
+{n:'Entrada e saída',w:'io',p:`<p><b>Entrada</b> é o programa pedindo dados; <b>saída</b> é ele mostrando resultados. Em Python: <code>input("mensagem")</code> exibe a mensagem, espera o usuário e <b>sempre devolve texto (str)</b>. Por isso, para números, converta: <code>float(...)</code> ou <code>int(...)</code>.</p><p><code>print()</code> aceita vários valores separados por vírgula (coloca espaço entre eles) ou <b>f-strings</b>: <code>f"{media:.2f}"</code> mostra duas casas decimais. Comentários: <code>#</code> numa linha ou <code>'''...'''</code> em várias. Não existe <code>;</code>: a instrução acaba na quebra de linha (use <code>\\</code> para continuar na linha seguinte).</p>`,c:`# média de duas notas
+nota1 = float(input("Digite a nota 1: "))
+nota2 = float(input("Digite a nota 2: "))
+media = (nota1 + nota2) / 2
+print("A media e", media)`,x:[
+['O que <code>input()</code> devolve?',['Sempre um int','Sempre um str (texto)','Um float','Depende do que o usuário digitou'],1,'Mesmo digitando 7, o valor chega como "7". Por isso <code>float(input(...))</code>.'],
+['Qual linha mostra a média com 2 casas decimais?',['print(media:.2f)','print(round(media))','print(f"{media:.2f}")','print(media.2f)'],2,'A f-string aceita o formato <code>:.2f</code> dentro das chaves.'],
+['Qual símbolo inicia um comentário de uma linha?',['//','#','--',';'],1,'O <code>#</code> faz o interpretador ignorar o resto da linha.']]},
+{n:'Variáveis e tipos',w:'types',p:`<p>Variável é um nome que guarda um valor. Python tem tipagem <b>dinâmica</b> (o tipo vem do valor e pode mudar durante a execução) e <b>forte</b> (não converte tipos sozinho: <code>"5" + 2</code> dá erro).</p><p>Tipos principais: <code>str</code> (texto), <code>int</code> (inteiro), <code>float</code> (real), <code>bool</code> (<code>True</code>/<code>False</code>, com maiúscula na primeira letra: a linguagem é <b>case-sensitive</b>). Use <code>type(x)</code> para descobrir o tipo e <code>int()</code>, <code>float()</code>, <code>str()</code> para converter.</p>`,c:`peso = 75.8        # float
+peso = 76          # agora é int
+print(type(peso))  # <class 'int'>
+print(float(peso)) # 76.0
+print("Idade: " + str(20))  # str() é obrigatório`,x:[
+['O que acontece com <code>x = 5</code> seguido de <code>x = "cinco"</code>?',['Erro de tipo','Funciona: o tipo muda (tipagem dinâmica)','Python converte 5 em texto','Só funciona com <code>global</code>'],1,'Dinâmica: a variável passa a ser str.'],
+['Resultado de <code>"5" + 2</code>?',['7','"52"','TypeError (tipagem forte)','52.0'],2,'Python não converte automaticamente; use <code>int("5") + 2</code>.'],
+['Qual é um valor booleano válido?',['true','TRUE','True','"True"'],2,'Só <code>True</code> e <code>False</code>; <code>"True"</code> é texto.']]},
+{n:'Operadores',w:'ops',p:`<p><b>Aritméticos:</b> <code>+ - * / // % **</code>. <code>/</code> sempre dá real; <code>//</code> divisão inteira; <code>%</code> resto; <code>**</code> potência. <b>Atribuição:</b> <code>= += -= *= /=</code> (<code>x += 1</code> é <code>x = x + 1</code>). <b>Relacionais:</b> <code>== != &lt; &lt;= &gt; &gt;=</code> (resultam em True/False). <b>Lógicos:</b> <code>and</code> (as duas), <code>or</code> (ao menos uma), <code>not</code> (inverte).</p><p>Precedência: <code>**</code>, depois <code>* / // %</code>, depois <code>+ -</code>. Na dúvida, use parênteses. Exemplo clássico, juros compostos: <code>principal * (1 + taxa) ** periodos</code>.</p>`,c:`idade = 8
+altura = 1.15
+if idade >= 7 and altura >= 1.10:
+    print("Acesso liberado!")
+print(17 // 5, 17 % 5)   # 3 2`,x:[
+['Quanto valem <code>17 // 5</code> e <code>17 % 5</code>?',['3 e 2','3.4 e 2','2 e 3','3 e 3'],0,'17 = 5·3 + 2: quociente 3, resto 2.'],
+['Após <code>r = 10</code>, <code>r += 5</code>, <code>r /= 3</code>, qual o valor de r?',['5','15.0','3.0','5.0'],3,'10+5 = 15; 15/3 = 5.0 (a divisão <code>/</code> devolve float).'],
+['<code>idade &gt;= 7 and altura &gt;= 1.10</code> com idade 8 e altura 1.0 resulta em…',['True','False','Erro','None'],1,'<code>and</code> exige as duas verdadeiras; a altura falha.']]},
+{n:'Estruturas de decisão',w:'dec',p:`<p>A decisão avalia uma condição (verdadeira ou falsa) e escolhe o caminho. <code>if</code> sozinho é decisão <b>simples</b>; <code>if/else</code>, <b>composta</b>; vários testes em sequência, <b>encadeada</b>, onde <code>elif</code> substitui “else + if” num único bloco.</p><p><b>Indentação</b> (recuo à esquerda) é o que define o bloco, no lugar das chaves de C/Java, e a linha do <code>if</code>/<code>else</code> termina com <code>:</code>. Desde o Python 3.10 existe o <code>match-case</code> (como o switch): compara por <b>igualdade</b> e <code>case _</code> é o caso padrão. Mova o controle acima e veja qual ramo é executado (exemplo do zoológico).</p>`,c:`idade = int(input("Idade: "))
+if idade <= 2:
+    print("Não paga")
+elif (idade > 2 and idade < 13) or idade > 60:
+    print("Paga meia")
+else:
+    print("Paga integral")
+
+match idade:
+    case 18: print("Maior de idade")
+    case _:  print("Outra idade")`,x:[
+['O que delimita um bloco de código em Python?',['Chaves { }','begin / end','Ponto e vírgula','A indentação'],3,'O recuo define início e fim do bloco; recuo errado quebra o programa.'],
+['Qual a vantagem do <code>elif</code>?',['É mais rápido que tudo','Substitui else + if aninhado, com um só bloco','Permite várias respostas ao mesmo tempo','Dispensa o else'],1,'Menos linhas, menos níveis de recuo e menos erros.'],
+['No <code>match-case</code>, qual caso trata qualquer valor não listado?',['case default:','case else:','case _:','case *:'],2,'O underscore é o equivalente ao default de outras linguagens.']]}
+]},
+{n:'Unidade 2 · Repetição e arrays',t:[
+{n:'Estruturas de repetição',w:'range',p:`<p><code>for</code> repete uma quantidade conhecida de vezes; <code>while</code> repete <b>enquanto</b> a condição for verdadeira (se começar falsa, nunca executa). O <code>for</code> usa <code>range</code>: <code>range(n)</code> vai de 0 a n-1; <code>range(a, b)</code> de a a b-1; <code>range(a, b, passo)</code> com passo (negativo = contagem regressiva). <b>O valor de parada nunca entra.</b></p><p><code>break</code> encerra o laço inteiro; <code>continue</code> pula só a volta atual. Python não tem <code>do-while</code> nem <code>++</code>: use <code>while True</code> + <code>break</code> e <code>i += 1</code>. Padrão muito usado: <b>acumulador</b> (<code>soma += nota</code>). Teste o range:</p>`,c:`quant = int(input("Alunos: "))
+soma = 0
+for i in range(quant):
+    soma += float(input(f"Nota {i+1}: "))
+print(f"Média: {soma/quant:.2f}")
+
+for item in range(10):
+    if item % 2 != 0:
+        continue      # pula ímpares
+    print(item)       # 0 2 4 6 8`,x:[
+['O que <code>range(2, 10, 3)</code> gera?',['2, 5, 8','2, 5, 8, 10','3, 6, 9','2, 3, 4 ... 9'],0,'Começa em 2, soma 3 e para antes de 10.'],
+['Qual a diferença entre <code>break</code> e <code>continue</code>?',['Nenhuma','break pula a volta atual; continue encerra o laço','break encerra o laço; continue pula só a volta atual','Ambos reiniciam o programa'],2,'Trocar <code>continue</code> por <code>break</code> no exemplo mostraria apenas o 0.'],
+['Como incrementar <code>i</code> em Python?',['i++','i += 1','i =+ 1','inc(i)'],1,'Não existe o operador <code>++</code>.']]},
+{n:'Array unidimensional (vetor)',w:'list',p:`<p>Um vetor guarda vários valores sob um só nome, acessados por <b>índice</b> (começa em 0). Em Python usa-se a <b>lista</b> <code>[ ]</code>: <code>len()</code> tamanho, <code>sum()</code> soma, <code>sort()</code> ordena, <code>append()</code> adiciona no fim. Índices negativos contam do fim (<code>-1</code> é o último). O <b>fatiamento</b> <code>x[a:b]</code> inclui a e exclui b; textos (str) também aceitam índice e fatia.</p><p>Primos da lista: <b>tupla</b> <code>( )</code> é imutável (ex.: coordenadas); <b>dicionário</b> <code>{ }</code> associa chave → valor (<code>aluno["nome"]</code>). Experimente fatias no vetor abaixo:</p>`,c:`idades = [51, 22, 36, 29, 12]
+idades.append(40)
+print(len(idades), sum(idades))   # 6 190
+for idade in idades:              # percorre os valores
+    print(idade >= 18)
+texto = "Linguagem Python"
+print(texto[10:])    # Python
+print(texto[-1])     # n
+aluno = {"nome": "José", "idade": 18}
+campus = (-22.97, -46.53)         # tupla`,x:[
+['Com <code>idades = [51,22,36,29,12]</code>, quanto vale <code>idades[-1]</code>?',['51','12','29','Erro'],1,'-1 aponta para o último elemento.'],
+['Com <code>texto = "Linguagem Python"</code>, o que é <code>texto[10:12]</code>?',['"Pyt"','"yt"','"Py"','"Python"'],2,'Índices 10 e 11 (P, y); o 12 não entra.'],
+['Qual estrutura é imutável (não permite alterar elementos)?',['Lista','Dicionário','Tupla','Vetor do NumPy sempre'],2,'A tupla, criada com parênteses, não pode ser modificada depois.']]},
+{n:'Array bidimensional (matriz)',w:'mat',p:`<p>Matriz é uma “tabela”: cada elemento tem <b>linha e coluna</b>. Em Python, representa-se com <b>lista de listas</b>: <code>m[linha][coluna]</code>. <code>len(m)</code> é o número de linhas e <code>len(m[0])</code> o de colunas.</p><p>Para percorrer tudo, use <b>dois laços aninhados</b>: o externo anda nas linhas, o interno nas colunas. Usos típicos: notas de alunos × provas, jogo da velha (3×3) e batalha naval (5×5).</p>`,c:`notas = [[7, 8, 6],
+         [5, 9, 10],
+         [8, 7, 9]]
+print(notas[1][2])          # 10
+for i in range(len(notas)):
+    soma = 0
+    for j in range(3):
+        soma += notas[i][j]
+    print(f"Aluno {i}: {soma/3:.2f}")`,x:[
+['Com <code>m = [[1,2,3],[4,5,6]]</code>, quanto vale <code>m[1][2]</code>?',['2','3','5','6'],3,'Linha 1 é [4,5,6]; coluna 2 é o 6.'],
+['E <code>len(m)</code>?',['2 (linhas)','3 (colunas)','6 (elementos)','1'],0,'<code>len</code> da lista externa conta as linhas.'],
+['Como percorrer todos os elementos de uma matriz?',['Um único for','Dois for aninhados','Um while sem condição','Só com recursão'],1,'Um laço para as linhas e outro, dentro dele, para as colunas.']]}
+]},
+{n:'Unidade 3 · Modularização',t:[
+{n:'Procedimento',w:'proc',p:`<p>Modularizar é dividir o programa em partes menores e reutilizáveis (subprogramas). <b>Procedimento</b> é um subprograma que executa uma tarefa e <b>não devolve valor</b>. Declara-se com <code>def nome(parâmetros):</code> e o corpo vem recuado.</p><p><b>Declarar não executa</b>: o código só roda quando você <b>chama</b> <code>nome(argumentos)</code>. A chamada desvia o fluxo para o procedimento e, ao terminar, volta ao ponto da chamada. Parâmetros podem ser números, textos e até listas. Teste o procedimento <code>tracos</code>:</p>`,c:`def mostra_nome():
+    print("Linguagem de Programação")
+
+def tracos(num):
+    print("-" * num)
+
+tracos(25)       # chamada
+mostra_nome()
+tracos(25)
+
+def mostra_media(arr):       # recebe uma lista
+    print(sum(arr) / len(arr))
+mostra_media([10, 20, 30])   # 20.0`,x:[
+['Qual a diferença entre procedimento e função?',['A função devolve um valor (return)','O procedimento é mais rápido','A função não tem parâmetros','Não há diferença nenhuma'],0,'Procedimento só executa ações; função devolve resultado.'],
+['A linha <code>def tracos(num):</code> executa o corpo?',['Sim, na hora','Não, só quando for chamado','Só se tiver return','Só dentro de um laço'],1,'<code>def</code> apenas cria a “ferramenta”; a chamada a usa.'],
+['É possível passar uma lista como parâmetro?',['Não, só números','Só tuplas','Sim, como <code>mostra_media([10,20])</code>','Só com global'],2,'Parâmetros podem ser qualquer objeto, inclusive vetores e matrizes.']]},
+{n:'Função e escopo',w:'fn',p:`<p><b>Função</b> é um procedimento que termina devolvendo um valor com <code>return</code>. Quem chama decide o destino do resultado (guardar, imprimir, usar numa conta). Funções com <b>parâmetros</b> são genéricas e reutilizáveis; as que usam <code>input()</code> dentro ficam presas à digitação.</p><p><b>Escopo:</b> variável criada dentro da função é <b>local</b> (existe só durante a execução); fora dela é <b>global</b>. Local e global podem ter o mesmo nome sem se afetar. Tentar usar uma local fora da função causa <code>NameError</code>. O <code>global</code> resolve, mas a solução recomendada é <b>devolver com return</b>. Desmarque o return abaixo para ver o efeito:</p>`,c:`x = 10
+def proc1():
+    x = 20            # outra variável, local
+    print("Local =", x)
+proc1()
+print("Global =", x)  # 10
+
+def dobro(y):
+    resp = y * 2
+    return resp       # solução recomendada
+resultado = dobro(5)  # 10`,x:[
+['<code>x=10</code>; <code>def f(): x=20</code>; <code>f()</code>; <code>print(x)</code> mostra…',['20','10','Erro','None'],1,'O x de dentro é local e não altera o global.'],
+['Em <code>def dobro(y): resp = y*2</code>, seguido de <code>dobro(5)</code> e <code>print(resp)</code>, ocorre…',['10','0','NameError (resp é local)','None'],2,'A variável local deixa de existir quando a função termina.'],
+['Qual a forma mais recomendada de levar o resultado para fora?',['Variável global','return','Duplicar o código','input()'],1,'<code>return</code> mantém a função independente do resto do programa.']]},
+{n:'Recursividade',w:'rec',p:`<p>Função <b>recursiva</b> é a que chama a si mesma, resolvendo um problema reduzindo-o a versões menores (como as bonecas russas: cada uma guarda outra menor). Toda recursão precisa de: <b>caso base</b> (problema tão pequeno que a resposta é direta, e que <b>para</b> a recursão) e <b>caso geral</b> (chama a si mesma com algo mais próximo do caso base).</p><p>Fatorial: <code>0! = 1</code> (base) e <code>n! = n · (n-1)!</code> (geral). Fibonacci: <code>fib(0)=0</code>, <code>fib(1)=1</code>, <code>fib(n)=fib(n-1)+fib(n-2)</code>. Cada chamada fica “empilhada” na memória até o retorno, por isso a recursão costuma ser mais elegante, porém mais lenta e gastar mais memória que o laço. Sem caso base: recursão infinita. Avance passo a passo:</p>`,c:`def fatorial(n):
+    if n == 0:                 # caso base
+        return 1
+    return n * fatorial(n-1)   # caso geral
+
+def fib(n):
+    if n == 0 or n == 1:
+        return n
+    return fib(n-1) + fib(n-2)
+
+print(fatorial(4))   # 24
+print(fib(5))        # 5`,x:[
+['Quanto retorna <code>fatorial(3)</code>?',['3','6','9','1'],1,'3·2·1 = 6.'],
+['Quanto vale <code>fib(5)</code> (0,1,1,2,3,5…)?',['3','4','5','8'],2,'A sequência é 0, 1, 1, 2, 3, <b>5</b>.'],
+['O que acontece numa recursão sem caso base?',['Retorna 0','Recursão infinita (o programa não para)','O Python detecta e corrige','Vira um for'],1,'As chamadas se acumulam até estourar a pilha.']]}
+]},
+{n:'Unidade 4 · Arquivos e solução de problemas',t:[
+{n:'Manipulação de arquivos',w:'file',p:`<p>Variáveis somem quando o programa fecha; <b>arquivos</b> guardam dados de forma permanente. Use <code>open(nome, modo)</code>. Modos: <code>r</code> leitura (o arquivo deve existir), <code>w</code> escrita (cria ou <b>apaga o conteúdo</b>), <code>a</code> anexa no fim; <code>+</code> permite ler e escrever; <code>b</code> é binário.</p><p>Prefira <code>with open(...) as arq:</code>, que <b>fecha o arquivo sozinho</b> (sem <code>close()</code>). Leitura: <code>read()</code> (tudo), <code>readlines()</code> (lista de linhas), <code>strip()</code> tira o <code>\\n</code>. Depois de escrever em <code>a+</code>, use <code>seek(0)</code> para voltar ao início. Formatos comuns: <b>CSV</b> (módulo <code>csv</code>, tabelas) e <b>JSON</b> (módulo <code>json</code>, <code>dump</code> grava e <code>load</code> lê). Simule os modos:</p>`,c:`with open("arq.txt", "w") as arq:
+    arq.write("Linha 1\\nLinha 2\\n")
+
+with open("arq.txt", "r") as arq:
+    for linha in arq.readlines():
+        print(linha.strip())
+
+import json
+dados = [{"Nome": "Maria", "Idade": 30}]
+with open("info.json", "w") as f:
+    json.dump(dados, f)`,x:[
+['Qual modo apaga o conteúdo anterior do arquivo?',['r','a','w','rb'],2,'<code>w</code> trunca o arquivo; <code>a</code> acrescenta ao final.'],
+['Qual a vantagem do bloco <code>with</code>?',['Deixa a leitura mais rápida','Fecha o arquivo automaticamente','Permite abrir vários modos','Cria o arquivo em binário'],1,'Mesmo com erro no meio, o arquivo é fechado ao sair do bloco.'],
+['O que faz <code>json.load(arquivo)</code>?',['Grava dados em JSON','Lê o JSON e devolve estruturas Python (listas, dicionários)','Converte CSV em JSON','Apaga o arquivo'],1,'<code>dump</code> grava; <code>load</code> lê.']]},
+{n:'Solução de problemas',w:'crud',p:`<p>Problemas reais costumam envolver dados que precisam <b>persistir</b>, <b>trocar entre sistemas</b> (CSV) ou virar <b>registros/logs</b>. Estratégia: (1) entender o problema, (2) escolher o formato (CSV para tabelas, JSON para chave-valor), (3) <b>dividir em funções</b> pequenas, (4) testar cada uma.</p><p>Caso da apostila, o <b>CarolBook</b>: controle de livros em <code>livros.csv</code> com menu e quatro funções (criar, listar, atualizar, excluir). Criar usa modo <code>a</code> (anexa). <b>Atualizar e excluir</b> seguem a mesma receita: ler todas as linhas para uma lista, alterar/remover na lista e <b>regravar o arquivo com <code>w</code></b>. Brinque com a simulação:</p>`,c:`import csv
+arquivo_csv = "livros.csv"
+
+def criar_livro():
+    t = input("Título: "); a = input("Autor: ")
+    with open(arquivo_csv, "a", newline="") as f:
+        csv.writer(f).writerow([t, a])
+
+def excluir_livro():
+    titulo = input("Título a excluir: ")
+    with open(arquivo_csv, "r") as f:
+        livros = [l for l in csv.reader(f) if l[0] != titulo]
+    with open(arquivo_csv, "w", newline="") as f:
+        csv.writer(f).writerows(livros)`,x:[
+['Para atualizar uma linha de um CSV, o caminho correto é…',['Escrever com <code>a</code> no fim','Ler tudo para uma lista, alterar e regravar com <code>w</code>','Usar <code>seek(0)</code> e torcer','Apagar o programa'],1,'Arquivos de texto não se editam “no meio”: reescreve-se o conteúdo.'],
+['Por que dividir o sistema em funções (menu, criar, listar…)?',['O Python exige','Organização e reutilização do código','Para o arquivo ficar menor','Para evitar o import'],1,'Cada função faz uma tarefa e pode ser testada separadamente.'],
+['Qual formato é o mais comum para trocar dados tabulares com planilhas?',['CSV','Binário','Apenas JSON','Arquivo .py'],0,'O CSV abre em qualquer planilha; no Brasil costuma-se usar ; como separador.']]}
+]}
+];
+let ui=0,ti=0;const S={};
+const nav=document.getElementById('nav'),chips=document.getElementById('chips'),view=document.getElementById('view'),sc=document.getElementById('sc');
+const tot=U.reduce((a,u)=>a+u.t.length*3,0);
+function score(){const v=Object.values(S);sc.textContent=`✔ ${v.filter(x=>x.ok).length}/${tot}`}
+function render(){
+nav.innerHTML=U.map((u,i)=>`<button class="${i==ui?'on':''}" data-u=${i}>${u.n}</button>`).join('');
+chips.innerHTML=U[ui].t.map((t,i)=>`<button class="${i==ti?'on':''}" data-t=${i}>${i+1}. ${t.n}</button>`).join('');
+const t=U[ui].t[ti];
+view.innerHTML=`<div class=card><h2>${t.n}</h2>${t.p}<h3>Exemplo de código</h3><pre class=code></pre></div><div class=card><h3>🔴 Experimente</h3><div id=w></div></div><div class=card><h3>Exercícios</h3>${t.x.map((q,qi)=>`<div class=q data-q=${qi}><p><b>${qi+1}.</b> ${q[0]}</p>${q[1].map((o,oi)=>`<button class=opt data-o=${oi}>${o}</button>`).join('')}<div class=fb hidden></div></div>`).join('')}</div>`;
+$(view,'pre.code').textContent=t.c;W[t.w]($(view,'#w'));
+$$(view,'.q').forEach(q=>{const s=S[ui+'.'+ti+'.'+q.dataset.q];if(s)mark(q,s.o)});score()}
+function mark(q,o){const x=U[ui].t[ti].x[q.dataset.q];$$(q,'.opt').forEach((b,i)=>{b.disabled=true;if(i==x[2])b.classList.add('ok');else if(i==o)b.classList.add('no')});const f=$(q,'.fb');f.hidden=false;f.innerHTML=(o==x[2]?'✔ Correto! ':'✘ Não foi dessa vez. ')+x[3]}
+document.addEventListener('click',e=>{const b=e.target;if(b.dataset.u!==undefined){ui=+b.dataset.u;ti=0;render();scrollTo(0,0)}else if(b.dataset.t!==undefined&&b.closest('#chips')){ti=+b.dataset.t;render();scrollTo(0,0)}else if(b.classList.contains('opt')){const q=b.closest('.q'),o=+b.dataset.o,k=ui+'.'+ti+'.'+q.dataset.q;if(S[k])return;S[k]={o,ok:o==U[ui].t[ti].x[q.dataset.q][2]};mark(q,o);score()}});
+render();
+</script>
+</body>
+</html>
